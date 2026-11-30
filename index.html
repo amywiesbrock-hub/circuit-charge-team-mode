@@ -1,42 +1,37 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Circuit Charge: Team Mode</title>
+<title>Circuit Charge: Electromagnetism Review</title>
 <style>
-:root{--bg:#f2f3f8;--card:#fff;--tx:#1b1f2a;--mu:#5d6475;--ac:#f5a300;--bd:#d9dce6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151d;--card:#1c2130;--tx:#eef0f6;--mu:#9aa2b5;--ac:#ffc233;--bd:#2f3649;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#12151d;--card:#1c2130;--tx:#eef0f6;--mu:#9aa2b5;--ac:#ffc233;--bd:#2f3649;color-scheme:dark}
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b1f2a;--mu:#5d6475;--ac:#f5a300;--ok:#1f9d55;--no:#d64545;--bd:#d9dce6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151d;--card:#1c2130;--tx:#eef0f6;--mu:#9aa2b5;--ac:#ffc233;--ok:#3ecf7a;--no:#ff6b6b;--bd:#2f3649;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12151d;--card:#1c2130;--tx:#eef0f6;--mu:#9aa2b5;--ac:#ffc233;--ok:#3ecf7a;--no:#ff6b6b;--bd:#2f3649;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:900px;margin:0 auto;padding:14px}
-h1{margin:6px 0 2px;font-size:1.6rem}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-top:12px}
-.mu{color:var(--mu)}.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-button{font:inherit;cursor:pointer}
-.chip{background:var(--card);color:var(--tx);border:2px solid var(--bd);border-radius:10px;padding:8px 16px}
-.chip.sel{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 22%,var(--card));font-weight:700}
-.go{background:var(--ac);color:#1b1f2a;border:0;border-radius:10px;padding:12px 22px;font-weight:800;margin-top:10px}
-input{font:inherit;padding:8px 10px;border-radius:8px;border:2px solid var(--bd);background:var(--bg);color:var(--tx);width:100%;margin:4px 0}
-.top{display:flex;justify-content:space-between;align-items:center;font-weight:700}
-.tn{font-size:2rem;font-weight:800;min-width:3ch;text-align:right}
-.bar{height:14px;background:var(--bd);border-radius:7px;overflow:hidden}.bar>i{display:block;height:100%;width:100%;background:var(--ac)}
-.q{font-size:1.4rem;font-weight:700;margin:14px 0}
-.ans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.a{color:#fff;border-radius:12px;padding:16px;font-weight:600;font-size:1.05rem;display:flex;gap:10px;transition:opacity .3s}
-.a.dim{opacity:.25}.a.win{outline:5px solid var(--tx)}
-.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:14px}
-.tp{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px}
-.tp b{display:block}.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
-.pad button{border:0;color:#fff;border-radius:8px;padding:10px 0;font-size:1.1rem}
-.pad small{display:block;font-size:.65rem;opacity:.8}
-.lk{margin-top:6px;font-weight:700;color:#26890c}
-.lb{display:flex;justify-content:space-between;padding:8px 10px;border-radius:8px;background:var(--bg);margin-top:6px}
-.g{color:#26890c;font-weight:700}.x{color:#e21b3c;font-weight:700}
-.big{font-size:2.2rem;font-weight:800;color:var(--ac)}
-@media(max-width:520px){.ans{grid-template-columns:1fr}}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:8px 0 4px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-top:12px}
+.mu{color:var(--mu)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600}
+.bar{height:12px;background:var(--bd);border-radius:6px;overflow:hidden;margin-top:6px}
+.bar>i{display:block;height:100%;width:0;background:var(--ac);transition:width .3s}
+.prog>i{background:var(--mu)}
+button.opt,button.go{font:inherit;color:var(--tx);background:var(--card);border:2px solid var(--bd);border-radius:10px;padding:12px 14px;margin-top:8px;width:100%;text-align:left;cursor:pointer}
+button.opt:hover:not(:disabled){border-color:var(--ac)}
+button.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}
+button.opt.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 18%,var(--card))}
+button.go{background:var(--ac);color:#1b1f2a;border-color:var(--ac);text-align:center;font-weight:700}
+.q{font-size:1.15rem;font-weight:600;margin:0 0 6px}
+.fb{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--bd)}
+.big{font-size:2.4rem;font-weight:800;color:var(--ac)}
+ul{padding-left:18px;margin:6px 0}
+li{margin:6px 0}
+.pop{display:inline-block;animation:p .35s}
+@keyframes p{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
 </style></head><body><div class="wrap" id="app"></div>
 <script>
+// [question, correct answer, wrong1, wrong2, wrong3, explanation]
 var Q=[
 ["What is electricity fundamentally the result of?","The accumulation or movement of charged particles","Only magnetic fields","The absence of electrons","Only the movement of protons","Electricity comes from charges that build up (static) or move (current)."],
 ["Which scenario best demonstrates that charges can be present without creating electricity?","An atom with equal numbers of protons and electrons","Lightning striking during a storm","A battery powering a flashlight","A balloon rubbing against hair and staying neutral","Balanced positive and negative charges cancel out, so no electrical effect."],
@@ -59,51 +54,40 @@ var Q=[
 ["What is the key difference between static electricity and current electricity?","Static involves stationary charges, current involves moving charges","Static uses protons, current uses electrons","Static is stronger than current","Static only works on plastic materials","Static charges stay put; current is charge in motion."],
 ["In electromagnetic induction, what is required to generate an electric current from a magnetic field?","The magnetic field must be changing","The magnetic field must be permanent","The magnetic field must be invisible","The magnetic field must be very strong","A steady field induces nothing; a changing one does."]
 ];
-var COL=["#e21b3c","#1368ce","#d89e00","#26890c"],SH=["▲","◆","●","■"],KEYS=["qwer","uiop","zxcv","7890"];
-var app=document.getElementById("app"),NM=["Team 1","Team 2","Team 3","Team 4"];
-var G={n:2,dur:20,T:[],deck:[],qi:0,ph:"",cur:null,t0:0,tm:null};
-function $(i){return document.getElementById(i)}
-function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
-function setup(){
-var h='<h1>⚡ Circuit Charge: Team Mode</h1><p class="mu">Unit 3.1 Electromagnetism · everyone answers every question, faster correct answers score more</p><div class="card"><b>Number of teams</b><div class="row">';
-for(var i=2;i<=4;i++)h+='<button class="chip'+(G.n==i?' sel':'')+'" data-n="'+i+'">'+i+'</button>';
-h+='</div><b>Team names</b><div id="nm"></div><b>Seconds per question</b><div class="row">';
-[10,20,30].forEach(function(s){h+='<button class="chip'+(G.dur==s?' sel':'')+'" data-d="'+s+'">'+s+'</button>'});
-h+='</div><button class="go" id="st">Start game</button></div>';
+var app=document.getElementById("app"),L="ABCD";
+var S={deck:[],i:0,score:0,streak:0,best:0,right:0,missed:[],round:1};
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function start(list,keep){S.deck=shuf(list);S.i=0;S.missed=[];S.streak=0;if(!keep){S.score=0;S.best=0;S.right=0;S.round=1}else S.round++;show()}
+function home(){app.innerHTML='<h1>⚡ Circuit Charge</h1><p class="mu">Unit 3.1: Electromagnetism review</p><div class="card"><p>Answer all 20 questions. Every correct answer builds your <b>charge</b>. Keep a streak going to raise your multiplier (up to ×4). A wrong answer drains the charge.</p><p class="mu">Base: 100 points per question × multiplier.</p><button class="go" id="s">Start charging</button></div>';
+document.getElementById("s").onclick=function(){start(Q)}}
+function mult(){return Math.min(4,1+Math.floor(S.streak/2))}
+function show(){
+if(S.i>=S.deck.length)return end();
+var q=S.deck[S.i],opts=shuf(q.slice(1,5)),pct=Math.min(100,S.streak*20);
+app.innerHTML='<div class="top"><span>Q '+(S.i+1)+'/'+S.deck.length+(S.round>1?' · retry':'')+'</span><span>Score '+S.score+'</span><span>×'+mult()+'</span></div>'
++'<div class="bar prog"><i style="width:'+(S.i/S.deck.length*100)+'%"></i></div>'
++'<div class="mu" style="margin-top:8px;font-size:.85rem">Charge '+(S.streak>0?'🔥 '+S.streak+' streak':'')+'</div><div class="bar"><i style="width:'+pct+'%"></i></div>'
++'<div class="card"><p class="q" id="q"></p><div id="o"></div><div id="f"></div></div>';
+document.getElementById("q").textContent=q[0];
+var o=document.getElementById("o");
+opts.forEach(function(t,k){var b=document.createElement("button");b.className="opt";b.textContent=L[k]+".  "+t;b.onclick=function(){pick(b,t,q)};o.appendChild(b)})}
+function pick(b,t,q){
+var bs=document.querySelectorAll("button.opt"),ok=t===q[1];
+bs.forEach(function(x){x.disabled=true;if(x.textContent.slice(4)===q[1])x.classList.add("ok")});
+var f=document.getElementById("f");
+if(ok){S.streak++;S.best=Math.max(S.best,S.streak);S.right++;var g=100*mult();S.score+=g;f.innerHTML='<div class="fb"><b class="pop" style="color:var(--ok)">Charged! +'+g+'</b><br></div>'}
+else{b.classList.add("no");S.streak=0;S.missed.push(q);f.innerHTML='<div class="fb"><b style="color:var(--no)">Short circuit!</b> Charge drained.<br></div>'}
+f.firstChild.appendChild(document.createTextNode(q[5]));
+var n=document.createElement("button");n.className="go";n.textContent=S.i+1>=S.deck.length?"See results":"Next";n.onclick=function(){S.i++;show()};f.appendChild(n)}
+function end(){
+var h='<h1>Results</h1><div class="card"><div class="big">'+S.score+'</div><p>'+S.right+' correct this run · best streak '+S.best+'</p>';
+if(S.missed.length){h+='<p><b>Review these ('+S.missed.length+'):</b></p><ul id="m"></ul><button class="go" id="r">Retry missed questions</button>'}
+else h+='<p><b>Fully charged!</b> No misses this round.</p>';
+h+='<button class="opt" id="a" style="text-align:center">Play again from the start</button></div>';
 app.innerHTML=h;
-for(var k=0;k<G.n;k++){var e=document.createElement("input");e.value=NM[k];e.maxLength=16;(function(k,e){e.oninput=function(){NM[k]=e.value}})(k,e);$("nm").appendChild(e)}
-app.querySelectorAll("[data-n]").forEach(function(b){b.onclick=function(){G.n=+b.dataset.n;setup()}});
-app.querySelectorAll("[data-d]").forEach(function(b){b.onclick=function(){G.dur=+b.dataset.d;setup()}});
-$("st").onclick=function(){G.T=[];for(var i=0;i<G.n;i++)G.T.push({name:NM[i].trim()||"Team "+(i+1),score:0,streak:0});G.deck=shuf(Q);G.qi=0;ask()}}
-function ask(){
-if(G.qi>=G.deck.length)return fin();
-var q=G.deck[G.qi],o=shuf(q.slice(1,5));G.cur={q:q,o:o,c:o.indexOf(q[1])};
-G.T.forEach(function(t){t.lock=null;t.el=0;t.gain=0});
-var h='<div class="top"><span>Question '+(G.qi+1)+' / '+G.deck.length+'</span><span class="tn" id="tn">'+G.dur+'</span></div><div class="bar"><i id="tb"></i></div><p class="q" id="qq"></p><div class="ans" id="an"></div><div class="teams" id="tp"></div><div id="rv"></div>';
-app.innerHTML=h;$("qq").textContent=q[0];
-o.forEach(function(t,i){var d=document.createElement("div");d.className="a";d.style.background=COL[i];d.innerHTML='<span>'+SH[i]+'</span>';var s=document.createElement("span");s.textContent=t;d.appendChild(s);d.id="a"+i;$("an").appendChild(d)});
-G.T.forEach(function(t,ti){var p=document.createElement("div");p.className="tp";p.id="p"+ti;var b=document.createElement("b");b.textContent=t.name;p.appendChild(b);var pd=document.createElement("div");pd.className="pad";for(var i=0;i<4;i++){var bt=document.createElement("button");bt.style.background=COL[i];bt.innerHTML=SH[i]+'<small>'+KEYS[ti][i].toUpperCase()+'</small>';(function(i){bt.onclick=function(){lock(ti,i)}})(i);pd.appendChild(bt)}p.appendChild(pd);$("tp").appendChild(p)});
-G.ph="q";G.t0=Date.now();clearInterval(G.tm);G.tm=setInterval(tick,100)}
-function tick(){var el=(Date.now()-G.t0)/1000,left=Math.max(0,G.dur-el);$("tn").textContent=Math.ceil(left);$("tb").style.width=(left/G.dur*100)+"%";if(left<=0)reveal()}
-function lock(ti,s){var t=G.T[ti];if(G.ph!=="q"||t.lock!==null)return;t.lock=s;t.el=(Date.now()-G.t0)/1000;
-var p=$("p"+ti);p.querySelector(".pad").style.display="none";var d=document.createElement("div");d.className="lk";d.textContent="✔ Locked in";p.appendChild(d);
-if(G.T.every(function(x){return x.lock!==null}))reveal()}
-function reveal(){if(G.ph!=="q")return;G.ph="r";clearInterval(G.tm);
-G.T.forEach(function(t){if(t.lock===G.cur.c){t.streak++;t.gain=Math.round(1000*(1-(t.el/G.dur)/2))+Math.min(t.streak-1,5)*100;t.score+=t.gain}else t.streak=0});
-for(var i=0;i<4;i++)$("a"+i).classList.add(i===G.cur.c?"win":"dim");
-$("tp").style.display="none";
-var h='<div class="card"><p></p>',r=G.T.slice().sort(function(a,b){return b.score-a.score});
-h+='<b>Leaderboard</b>';r.forEach(function(t,i){var ok=t.gain>0;h+='<div class="lb"><span>'+(i+1)+'. <span class="nm"></span></span><span>'+(ok?'<span class="g">+'+t.gain+'</span>':'<span class="x">'+(t.lock===null?'no answer':'wrong')+'</span>')+' · <b>'+t.score+'</b></span></div>'});
-h+='<button class="go" id="nx">'+(G.qi+1>=G.deck.length?"Final results":"Next question")+'</button></div>';
-$("rv").innerHTML=h;$("rv").querySelector("p").textContent=G.cur.q[5];
-var ns=$("rv").querySelectorAll(".nm");r.forEach(function(t,i){ns[i].textContent=t.name});
-$("nx").onclick=function(){G.qi++;ask()}}
-function fin(){G.ph="";var r=G.T.slice().sort(function(a,b){return b.score-a.score});
-app.innerHTML='<h1>🏆 Final results</h1><div class="card" id="fr"></div>';
-r.forEach(function(t,i){var d=document.createElement("div");d.className="lb";d.innerHTML='<span>'+["🥇","🥈","🥉","4."][i]+' <span></span></span><b>'+t.score+'</b>';d.querySelector("span span").textContent=t.name;$("fr").appendChild(d)});
-var b=document.createElement("button");b.className="go";b.textContent="Play again";b.onclick=setup;$("fr").appendChild(b)}
-document.addEventListener("keydown",function(e){if(e.target.tagName=== "INPUT")return;var k=e.key.toLowerCase();
-if(G.ph=== "q"){for(var ti=0;ti<G.n;ti++){var i=KEYS[ti].indexOf(k);if(i>-1){lock(ti,i);break}}}
-else if(G.ph=== "r"&&(e.key=== "Enter"||e.key=== " ")){e.preventDefault();$("nx").click()}});
-setup();
+var m=document.getElementById("m");
+if(m)S.missed.forEach(function(q){var li=document.createElement("li");li.textContent=q[0]+" → "+q[1];m.appendChild(li)});
+var r=document.getElementById("r");if(r)r.onclick=function(){start(S.missed,true)};
+document.getElementById("a").onclick=function(){start(Q)}}
+home();
 </script></body></html>
